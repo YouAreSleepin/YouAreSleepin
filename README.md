@@ -8,17 +8,17 @@
 Сайт: https://youaresleepin.github.io/
 
 Проекты
-01	names-of-the-forest  Тёмная текстовая сказка: 6 раундов, 5 интерлюдий, 18 концовок и секретная «Палата 8»  Python / Tkinter
+```01	names-of-the-forest  Тёмная текстовая сказка: 6 раундов, 5 интерлюдий, 18 концовок и секретная «Палата 8»  Python / Tkinter```
 
-02	nox-desktop-pet Контекстный питомец поверх окон: шахматы, YouTube, код, Steam и игры  Python / Win32
+```02	nox-desktop-pet Контекстный питомец поверх окон: шахматы, YouTube, код, Steam и игры  Python / Win32```
 
-03	sleepys-multitool Кликер (F8), таймер, секундомер, файлы, монитор, пароли, заметки, 9 тем, 6 языков + The Upside Down	Python Tkinter
+```03	sleepys-multitool Кликер (F8), таймер, секундомер, файлы, монитор, пароли, заметки, 9 тем, 6 языков + The Upside Down	Python Tkinter```
 
-04	plague-inc-game	 Мини-стратегия на Pygame по мотивам Plague Inc Python / Pygame
+```04	plague-inc-game	 Мини-стратегия на Pygame по мотивам Plague Inc Python / Pygame```
 
-05	chase-the-coin	Аркада на MakeCode Arcade 	TypeScript / MakeCode
+```05	chase-the-coin	Аркада на MakeCode Arcade 	TypeScript / MakeCode```
 
-06	telegram-reminder-bot  Бот для напоминаний в Telegram  Python
+```06	telegram-reminder-bot  Бот для напоминаний в Telegram  Python```
 
 ```Шахматы```
 На Chess.com ник ```YouBledOut```
