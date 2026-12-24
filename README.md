@@ -20,10 +20,10 @@
 
 06	telegram-reminder-bot  Бот для напоминаний в Telegram  Python
 
-Шахматы
-На Chess.com ник YouBledOut.
+```Шахматы```
+На Chess.com ник ```YouBledOut```
 
-Структура репозитория
+```Структура репозитория```
 text
 YouAreSleepin.github.io/
 └── index.html   # сайт целиком: HTML + CSS + JS
@@ -33,22 +33,22 @@ YouAreSleepin.github.io/
 
 На GitHub Pages публикуется напрямую из ветки main.
 
-Локальный запуск
+```Локальный запуск```
 bash
 python -m http.server 8000
 Затем открыть: http://localhost:8000
 
-Ссылки
+```Ссылки```
 GitHub: YouAreSleepin
 
-ORCID: 0009-0003-7458-9559
+```ORCID``: 0009-0003-7458-9559
 
-Шахматы: YouBledOut (Chess.com)
+```Шахматы``` : YouBledOut (Chess.com)
 
 Лицензия
 Код сайта можно использовать свободно.
 Лицензии самих проектов указаны в их репозиториях:
 
-sleepys-multitool — The Unlicense
+```sleepys-multitool``` — The Unlicense
 
 остальные — согласно описанию в репозитории
