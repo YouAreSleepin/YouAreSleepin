@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouAreSleepin // Slee.py</title>
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #767676;
+    --line: #1f1f1f;
+    --mono: Consolas, "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--fg); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  header b { color: var(--fg); }
+
+  .hero {
+    padding: 52px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .face {
+    font-size: clamp(64px, 15vw, 136px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.08em;
+    user-select: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .face:active { transform: translate(2px, 2px); }
+  .sub {
+    margin-top: 18px;
+    color: var(--dim);
+    max-width: 640px;
+    font-size: 13px;
+  }
+  .meta {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .meta b { color: var(--fg); }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 20px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fbtn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .fbtn:hover { color: var(--fg); border-color: #555; }
+  .fbtn.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .list { border-bottom: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: 34px 1fr 130px 24px;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .row:last-child { border-bottom: none; }
+  .row:hover { background: var(--fg); color: var(--bg); }
+  .row:hover .dim, .row:hover .tag, .row:hover .idx { color: var(--bg); }
+  .row.hidden { display: none; }
+
+  .idx { color: var(--dim); font-size: 12px; padding-top: 2px; }
+  .name { font-weight: 700; font-size: 15px; }
+  .desc {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+  .tag { color: var(--dim); font-size: 11px; text-align: right; padding-top: 2px; }
+  .arrow { text-align: right; font-size: 12px; padding-top: 2px; }
+
+  .chess {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .chess p { color: var(--dim); font-size: 12px; max-width: 580px; }
+  .pgn {
+    font-size: 12px;
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+  }
+
+  .about {
+    padding: 26px 0;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+  .about h4 {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .about p { color: var(--dim); margin-bottom: 8px; }
+  .about ul { list-style: none; }
+  .about li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border-bottom: 1px dotted #222;
+    font-size: 12px;
+  }
+  .about li span:first-child { color: var(--dim); }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 0 32px;
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 28px 1fr 24px; }
+    .row .tag { display: none; }
+    .about { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div><b>YouAreSleepin</b> // Slee.py</div>
+    <div>Kemerovo, RU · <a href="https://github.com/YouAreSleepin" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </header>
+
+  <section class="hero">
+    <div class="face" id="face" title="клик">>_&lt;</div>
+    <p class="sub">
+      Игры, утилиты и мелкие эксперименты на Python / Tkinter, Pygame и MakeCode Arcade.
+      Всё собирается в один файл или .exe — открыл и работает.
+    </p>
+    <div class="meta">
+      <span><b>Python</b> / Tkinter / Pygame</span>
+      <span><b>TypeScript</b> / MakeCode</span>
+      <span><b>6</b> repos</span>
+      <span><b>ORCID</b> 0009-0003-7458-9559</span>
+    </div>
+  </section>
+
+  <div class="filters" id="filters">
+    <button class="fbtn active" data-f="all">all</button>
+    <button class="fbtn" data-f="python">python</button>
+    <button class="fbtn" data-f="game">game</button>
+    <button class="fbtn" data-f="tool">tool</button>
+    <button class="fbtn" data-f="other">other</button>
+  </div>
+
+  <section class="list" id="list">
+
+    <a class="row" data-cat="python game" href="https://github.com/YouAreSleepin/names-of-the-forest" target="_blank" rel="noopener">
+      <span class="idx">01</span>
+      <span class="name">Имена: Книга Леса
+        <span class="desc">тёмная текстовая сказка · 6 раундов, 18 концовок, секретная «Палата 8»</span>
+      </span>
+      <span class="tag">py / tkinter</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="row" data-cat="python tool" href="https://github.com/YouAreSleepin/nox-desktop-pet" target="_blank" rel="noopener">
+      <span class="idx">02</span>
+      <span class="name">Нокс / Nox
+        <span class="desc">питомец поверх окон · реагирует на шахматы, ютуб, код, steam и игры</span>
+      </span>
+      <span class="tag">py / win32</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="row" data-cat="python tool" href="https://github.com/YouAreSleepin/sleepys-multitool" target="_blank" rel="noopener">
+      <span class="idx">03</span>
+      <span class="name">Sleepy's Multitool
+        <span class="desc">кликер, таймер, пароли, файлы, 9 тем, 6 языков + The Upside Down · Unlicense</span>
+      </span>
+      <span class="tag">py / tkinter</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="row" data-cat="python game" href="https://github.com/YouAreSleepin/plague-inc-game" target="_blank" rel="noopener">
+      <span class="idx">04</span>
+      <span class="name">Plague Inc Game
+        <span class="desc">мини-стратегия на pygame по мотивам Plague Inc</span>
+      </span>
+      <span class="tag">py / pygame</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="row" data-cat="other game" href="https://github.com/YouAreSleepin/chase-the-coin" target="_blank" rel="noopener">
+      <span class="idx">05</span>
+      <span class="name">Chase the Coin
+        <span class="desc">аркада на MakeCode Arcade: монеты, опасности и один шанс</span>
+      </span>
+      <span class="tag">ts / makecode</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="row" data-cat="python other" href="https://github.com/YouAreSleepin/telegram-reminder-bot" target="_blank" rel="noopener">
+      <span class="idx">06</span>
+      <span class="name">Telegram Reminder Bot
+        <span class="desc">бот для напоминаний в Telegram</span>
+      </span>
+      <span class="tag">py / bot</span>
+      <span class="arrow">↗</span>
+    </a>
+
+  </section>
+
+  <section class="chess">
+    <p>
+      <b>Шахматы:</b> Chess.com — <b>YouBledOut</b>. Из запоминающегося — мат «Хикару 3480» на 10-м ходу
+      и разгромы Доктора Вольфа, мистера Биста, йети и Готема.
+    </p>
+    <div class="pgn">1. e4 e5 2. Bc4 Nc6 3. Qh5 a6 … 10. Qxf7# 1-0</div>
+  </section>
+
+  <section class="about">
+    <div>
+      <h4>about</h4>
+      <p>
+        Slee.py / YouAreSleepin. Живу в Кемеровской области, учусь в школе, пишу небольшие проекты
+        на Python и иногда на TypeScript.
+      </p>
+      <p>
+        <b>The Unlicense</b> — у Sleepy's Multitool. Остальные проекты лучше смотреть через GitHub Releases.
+      </p>
+    </div>
+    <div>
+      <h4>links</h4>
+      <ul>
+        <li><span>GitHub</span><span><a href="https://github.com/YouAreSleepin" target="_blank" rel="noopener">YouAreSleepin ↗</a></span></li>
+        <li><span>ORCID</span><span><a href="https://orcid.org/0009-0003-7458-9559" target="_blank" rel="noopener">0009-0003-7458-9559 ↗</a></span></li>
+        <li><span>Шахматы</span><span>YouBledOut</span></li>
+        <li><span>Место</span><span>Kemerovskaya Oblast, RU</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>YouAreSleepin // Slee.py</span>
+    <span id="status">&gt;_&lt; ready</span>
+  </footer>
+</div>
+
+<script>
+  const filters = document.getElementById('filters');
+  const rows = Array.from(document.querySelectorAll('.row'));
+
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('.fbtn');
+    if (!b) return;
+    filters.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.f;
+    rows.forEach(r => {
+      const cats = (r.dataset.cat || '').split(' ');
+      r.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+    });
+  });
+
+  const faces = ['>_<', 'O_O', '-_-', 'T_T', '^_^', '>_<'];
+  let fi = 0;
+  document.getElementById('face').addEventListener('click', () => {
+    fi = (fi + 1) % faces.length;
+    document.getElementById('face').textContent = faces[fi];
+    document.getElementById('status').textContent = faces[fi] + ' // awake';
+  });
+</script>
+</body>
+</html>
