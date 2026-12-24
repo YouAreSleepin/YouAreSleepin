@@ -7,7 +7,7 @@
 
 Сайт: https://youaresleepin.github.io/
 
-```Проекты
+```text Проекты
 01	names-of-the-forest || Тёмная текстовая сказка: 6 раундов, 5 интерлюдий, 18 концовок и секретная «Палата 8» || Python / Tkinter
 02	nox-desktop-pet || Контекстный питомец поверх окон: шахматы, YouTube, код, Steam и игры || Python / Win32
 03	sleepys-multitool || Кликер (F8), таймер, секундомер, файлы, монитор, пароли, заметки, 9 тем, 6 языков + The Upside Down	Python || Tkinter
