@@ -1,7 +1,8 @@
 # YouAreSleepin // Slee.py
 
-```text
->_<
+
+```>_<```
+
 Building small desktop tools, games, and experiments in Python / Tkinter, Pygame, and MakeCode Arcade.
 Trying to keep everything self-contained: single-file scripts or portable .exe builds without heavy dependencies.
 
